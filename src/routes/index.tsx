@@ -1,24 +1,13 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { useState } from 'react';
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, ShieldCheck, Crosshair, Layers, Headphones, MoveDown } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { siteMeta } from '@/lib/site-meta';
+import hero from '@/assets/wrapping-workshop.jpg';
+import sign from '@/assets/sign-installation.jpg';
+import interior from '@/assets/interior-wrapping.jpg';
+import { products } from '@/data/products';
+import { ProductArt } from '@/components/product-art';
+export const Route=createFileRoute('/')({component:Index,head:()=>siteMeta('Ferramentas premium para profissionais','5maxx, a linha premium do Grupo EXFAK. Ferramentas para envelopamento automotivo, comunicação visual e arquitetura.','/')});
+const slides=[{image:hero,tag:'PERFORMANCE QUE VOCÊ SENTE NA MÃO',lines:<>PRECISÃO QUE<br/>TRANSFORMA.<br/><span className="text-primary">RESULTADOS QUE<br/>IMPRESSIONAM.</span></>,copy:'Ferramentas premium para quem exige mais. Mais controle, mais desempenho e um acabamento impecável em cada aplicação.',label:'ENVELOPAMENTO AUTOMOTIVO'},{image:sign,tag:'CADA DETALHE FAZ A DIFERENÇA',lines:<>SUA VISÃO.<br/>NOSSA PRECISÃO.<br/><span className="text-primary">UM RESULTADO<br/>EXCEPCIONAL.</span></>,copy:'Da impressão à aplicação, ferramentas que acompanham o ritmo e a exigência da comunicação visual.',label:'COMUNICAÇÃO VISUAL'},{image:interior,tag:'NOVAS SUPERFÍCIES. NOVAS POSSIBILIDADES.',lines:<>TRANSFORME<br/>AMBIENTES.<br/><span className="text-primary">ELEVE CADA<br/>ACABAMENTO.</span></>,copy:'Controle e precisão para revestimentos arquitetônicos, móveis e os detalhes que tornam cada projeto único.',label:'ARQUITETURA & DECORAÇÃO'}];
+function Index(){const [slide,setSlide]=useState(0);const current=slides[slide];return <main><section className="hero"><img key={current.image} src={current.image} alt="Profissional aplicando revestimento com espátula" className="hero-photo" width={1920} height={1088} fetchPriority="high"/><div className="site-width hero-content"><div key={slide} className="reveal"><p className="eyebrow text-primary">{current.tag}</p><h1 className="display-heading mt-6">{current.lines}</h1><p className="hero-caption mt-5">{current.copy}</p><div className="mt-7 flex flex-wrap gap-3"><Button variant="brand" size="lg" className="h-12 px-6 text-xs" asChild><Link to="/produtos">Explore nossas ferramentas <ArrowUpRight/></Link></Button><Button variant="line" className="h-12 px-5 text-xs" asChild><Link to="/sobre">Conheça a 5maxx <ArrowRight/></Link></Button></div></div></div><div className="hero-bottom site-width flex items-center justify-between"><div className="flex items-center gap-4"><span className="hero-index"><span className="text-primary">0{slide+1}</span><span className="text-muted-foreground"> / 03</span></span><div className="flex gap-2">{slides.map((s,i)=><Button key={s.label} variant="ghost" aria-label={`Exibir ${s.label}`} onClick={()=>setSlide(i)} className="h-7 p-0"><span className={`hero-line ${slide===i?'selected':''}`}/></Button>)}</div><Button variant="ghost" size="icon" aria-label="Imagem anterior" onClick={()=>setSlide((slide+2)%3)}><ChevronLeft/></Button><Button variant="ghost" size="icon" aria-label="Próxima imagem" onClick={()=>setSlide((slide+1)%3)}><ChevronRight/></Button></div><div className="hero-note flex items-center gap-4">{current.label}<MoveDown size={16}/></div></div></section><section className="trust-band"><div className="site-width grid grid-cols-2 gap-x-6 md:grid-cols-4">{[{icon:ShieldCheck,title:'Qualidade premium',sub:'Em cada ferramenta'},{icon:Crosshair,title:'Precisão profissional',sub:'Do início ao acabamento'},{icon:Layers,title:'Tecnologia e inovação',sub:'Materiais de alta performance'},{icon:Headphones,title:'A força do Grupo EXFAK',sub:'Experiência que faz a diferença'}].map(({icon:Icon,title,sub})=><div key={title} className="trust-item"><Icon size={25} strokeWidth={1.5}/><div><strong>{title}</strong><span>{sub}</span></div></div>)}</div></section><section className="paper-section section"><div className="site-width"><div className="flex flex-wrap items-end justify-between gap-5"><div><p className="eyebrow">FEITAS PARA O SEU UNIVERSO</p><h2 className="section-heading mt-4">UMA FERRAMENTA CERTA.<br/>INFINITAS POSSIBILIDADES.</h2></div><p className="max-w-xs text-xs leading-6 text-paper-muted">Soluções que acompanham sua técnica e elevam<br className="hidden md:block"/> o nível de cada projeto.</p></div><div className="mt-8 grid gap-5 md:grid-cols-3">{slides.map((s,i)=><Link key={s.label} to="/produtos" search={{categoria:['envelopamento-automotivo','comunicacao-visual','arquitetura'][i]}} className="category-card"><img src={s.image} alt={s.label} width={1024} height={768} loading="lazy"/><div className="category-caption flex items-end justify-between"><div><span>0{i+1} / LINHA PROFISSIONAL</span><h3 className="mt-2">{s.label}</h3></div><ArrowUpRight className="text-primary" size={24}/></div></Link>)}</div></div></section><section className="section"><div className="site-width"><div className="flex flex-wrap items-end justify-between gap-6"><div><p className="eyebrow text-muted-foreground">DESTAQUES 5MAXX</p><h2 className="section-heading mt-4">PERFORMANCE EM SUAS MÃOS.</h2></div><Button variant="line" asChild><Link to="/produtos">Ver todas as ferramentas <ArrowUpRight/></Link></Button></div><div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{products.slice(0,3).map((p,i)=><Link key={p.id} to="/produtos" search={{produto:p.id}} className="product-card"><div className="product-image"><ProductArt kind={i}/></div><div className="p-6"><p className="text-[9px] font-semibold uppercase text-primary">{p.categoryLabel}</p><h3 className="mt-3">{p.name}</h3><p className="mt-3 text-xs leading-6 text-muted-foreground">{p.tagline}</p><span className="mt-5 flex items-center gap-2 text-xs font-bold">Conhecer ferramenta <ArrowUpRight size={15}/></span></div></Link>)}</div></div></section><section className="bg-primary py-12 text-primary-foreground"><div className="site-width flex flex-wrap items-center justify-between gap-6"><div><p className="text-[10px] font-bold uppercase">CRESÇA COM A 5MAXX</p><h2 className="section-heading mt-3">EXCELÊNCIA QUE GERA PARCERIAS.</h2></div><Button variant="default" className="h-12 bg-background text-foreground hover:bg-secondary" asChild><Link to="/revendedores">Seja um revendedor <ArrowUpRight/></Link></Button></div></section></main>}
