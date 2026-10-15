@@ -11,5 +11,6 @@
 
 ## Application rules
 - Use TanStack leaf routes for institutional sections and a shared header/footer in the root route, so navigation and metadata stay consistent.
-- Keep catalogue data in a browser-safe shared module and use client-side filtering, so the institutional catalogue needs no server dependency.
+- Catalogue products live in the Cloud `products` table, read in the browser via `src/lib/catalog.ts` with the static `src/data/products.ts` as SSR/offline fallback, so pages render even if the database is unreachable.
+- Product photos sit in the private `product-images` bucket (public buckets are blocked by workspace policy) and are shown via signed URLs; only `admin` role (user_roles + has_role) may write products or photos; the first registered account becomes admin via trigger.
 - Direct commercial enquiries to the source website's official contact channels; do not imply messages are stored or delivered without a connected service.
