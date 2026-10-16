@@ -15,6 +15,13 @@
       "when": 1792075197506,
       "tag": "0001_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792114964304,
+      "tag": "0002_add_youtube_url_to_products",
+      "breakpoints": true
     }
   ]
 }

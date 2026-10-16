@@ -1,0 +1,1 @@
+ALTER TABLE public.products ADD COLUMN youtube_url text NOT NULL DEFAULT ''::text;
