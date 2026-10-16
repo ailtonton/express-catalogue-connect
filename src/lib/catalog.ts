@@ -16,6 +16,7 @@ export type CatalogProduct = {
   features: string[];
   imagePath: string | null;
   imageUrl: string | null;
+  youtubeUrl: string;
   sortOrder: number;
   active: boolean;
 };
@@ -35,6 +36,7 @@ const fallback: CatalogProduct[] = fallbackProducts.map((p, i) => ({
   features: [...p.features],
   imagePath: null,
   imageUrl: null,
+  youtubeUrl: '',
   sortOrder: i,
   active: true,
 }));
@@ -62,12 +64,18 @@ export async function fetchCatalog(): Promise<CatalogProduct[]> {
     features: r.features,
     imagePath: r.image_url,
     imageUrl: r.image_url ? urls.get(r.image_url) ?? null : null,
+    youtubeUrl: r.youtube_url,
     sortOrder: r.sort_order,
     active: r.active,
   }));
 }
 
 export const catalogQuery = queryOptions({ queryKey: ['catalog'], queryFn: fetchCatalog, initialData: fallback, initialDataUpdatedAt: 0 });
+
+export function youtubeEmbedUrl(url: string): string | null {
+  const m = url.match(/(?:youtube\.com\/(?:watch\?[^#]*v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/);
+  return m ? `https://www.youtube-nocookie.com/embed/${m[1]}` : null;
+}
 
 export function slugify(s: string) {
   return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
