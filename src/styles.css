@@ -55,7 +55,7 @@
 }
 .site-width { max-width:1320px; margin-inline:auto; padding-inline:48px; }
 .site-header { height:92px; position:sticky; top:0; z-index:40; background:var(--background); box-shadow:var(--header-shadow); }
-.brand-logo { width:170px; height:auto; }
+.brand-logo { width:221px; height:auto; }
 .nav-link { font-size:12px; font-weight:600; color:var(--muted-foreground); transition:color .2s; padding:36px 0; position:relative; }
 .nav-link:hover,.nav-link.active { color:var(--foreground); }
 .nav-link.active:after { content:''; position:absolute; height:2px; background:var(--primary); bottom:25px; left:0; right:0; }
@@ -104,5 +104,5 @@
 @keyframes reveal { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
 @media(min-width:1440px) { .hero { min-height:685px; } }
 @media(max-width:1023px) { .site-width { padding-inline:30px; } .display-heading { font-size:76px; } .hero { min-height:610px; } }
-@media(max-width:767px) { .site-width { padding-inline:24px; } .site-header { height:76px; } .brand-logo { width:138px; } .hero { min-height:620px; } .hero-photo { object-position:62% center; } .hero-content { padding-top:50px; padding-bottom:80px; } .display-heading { font-size:52px; } .hero-bottom > div:first-child { gap:8px; } .hero-line { width:32px; } .hero-index { white-space:nowrap; } .hero-caption { max-width:300px; font-size:13px; } .hero-note { display:none; } .trust-item { padding:20px 0; gap:10px; } .trust-item strong { font-size:10px; } .trust-item span { font-size:9px; } .section { padding-block:45px; } .section-heading { font-size:38px; } .page-heading { padding-top:45px; } .page-heading h1 { font-size:52px; } .category-card { aspect-ratio:1.6; } }
+@media(max-width:767px) { .site-width { padding-inline:24px; } .site-header { height:76px; } .brand-logo { width:180px; } .hero { min-height:620px; } .hero-photo { object-position:62% center; } .hero-content { padding-top:50px; padding-bottom:80px; } .display-heading { font-size:52px; } .hero-bottom > div:first-child { gap:8px; } .hero-line { width:32px; } .hero-index { white-space:nowrap; } .hero-caption { max-width:300px; font-size:13px; } .hero-note { display:none; } .trust-item { padding:20px 0; gap:10px; } .trust-item strong { font-size:10px; } .trust-item span { font-size:9px; } .section { padding-block:45px; } .section-heading { font-size:38px; } .page-heading { padding-top:45px; } .page-heading h1 { font-size:52px; } .category-card { aspect-ratio:1.6; } }
 @media(prefers-reduced-motion:reduce) { *,*:before,*:after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
