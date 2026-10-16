@@ -29,13 +29,13 @@ const roleQuery = (userId: string) => ({
 type Draft = {
   id: string | null; name: string; category: string; tagline: string; hardness: string; material: string;
   bufferType: string; surfaces: string; description: string; features: string; sortOrder: number; active: boolean;
-  imagePath: string | null; imageUrl: string | null; file: File | null;
+  imagePath: string | null; imageUrl: string | null; file: File | null; youtubeUrl: string;
 };
 
-const empty: Draft = { id: null, name: '', category: CATEGORIES[0].id, tagline: '', hardness: '', material: '', bufferType: '', surfaces: '', description: '', features: '', sortOrder: 0, active: true, imagePath: null, imageUrl: null, file: null };
+const empty: Draft = { id: null, name: '', category: CATEGORIES[0].id, tagline: '', hardness: '', material: '', bufferType: '', surfaces: '', description: '', features: '', sortOrder: 0, active: true, imagePath: null, imageUrl: null, file: null, youtubeUrl: '' };
 
 function toDraft(p: CatalogProduct): Draft {
-  return { id: p.id, name: p.name, category: p.category, tagline: p.tagline, hardness: p.hardness, material: p.material, bufferType: p.bufferType, surfaces: p.surfaces.join('\n'), description: p.description, features: p.features.join('\n'), sortOrder: p.sortOrder, active: p.active, imagePath: p.imagePath, imageUrl: p.imageUrl, file: null };
+  return { id: p.id, name: p.name, category: p.category, tagline: p.tagline, hardness: p.hardness, material: p.material, bufferType: p.bufferType, surfaces: p.surfaces.join('\n'), description: p.description, features: p.features.join('\n'), sortOrder: p.sortOrder, active: p.active, imagePath: p.imagePath, imageUrl: p.imageUrl, file: null, youtubeUrl: p.youtubeUrl };
 }
 
 function AdminPage() {
@@ -76,7 +76,7 @@ function AdminPage() {
       category_label: CATEGORIES.find((c) => c.id === draft.category)?.label ?? '',
       tagline: draft.tagline, hardness: draft.hardness, material: draft.material, buffer_type: draft.bufferType,
       surfaces: lines(draft.surfaces), description: draft.description, features: lines(draft.features),
-      sort_order: draft.sortOrder, active: draft.active, image_url: imagePath, updated_at: new Date().toISOString(),
+      sort_order: draft.sortOrder, active: draft.active, image_url: imagePath, youtube_url: draft.youtubeUrl.trim(), updated_at: new Date().toISOString(),
     };
     const { error: dbErr } = draft.id
       ? await supabase.from('products').update(row).eq('id', draft.id)
@@ -145,6 +145,7 @@ function AdminPage() {
               <Field label="Descrição" className="sm:col-span-2"><Textarea rows={3} value={draft.description} onChange={(e) => set('description', e.target.value)} /></Field>
               <Field label="Aplicações"><Textarea rows={4} value={draft.surfaces} onChange={(e) => set('surfaces', e.target.value)} /></Field>
               <Field label="Características"><Textarea rows={4} value={draft.features} onChange={(e) => set('features', e.target.value)} /></Field>
+              <Field label="Vídeo do YouTube (link)" className="sm:col-span-2"><Input type="url" placeholder="https://www.youtube.com/watch?v=..." value={draft.youtubeUrl} onChange={(e) => set('youtubeUrl', e.target.value)} /></Field>
               <Field label="Foto do produto" className="sm:col-span-2">
                 <div className="flex items-center gap-4">
                   <div className="product-image h-20 w-24 shrink-0 p-1">
