@@ -1,6 +1,7 @@
 import { queryOptions } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { products as fallbackProducts } from '@/data/products';
+import { defaultCategories, defaultProductCategory, type CatalogCategory } from '@/data/categories';
 
 export type CatalogProduct = {
   id: string;
@@ -21,17 +22,19 @@ export type CatalogProduct = {
   active: boolean;
 };
 
-export const CATEGORIES = [
-  { id: 'envelopamento-automotivo', label: 'Envelopamento Automotivo' },
-  { id: 'comunicacao-visual', label: 'Comunicação Visual' },
-  { id: 'arquitetura', label: 'Arquitetura & Decoração' },
-  { id: 'corte-acessorios', label: 'Corte & Acessórios' },
-] as const;
+export async function fetchCategories(): Promise<CatalogCategory[]> {
+  const { data, error } = await supabase.from('product_categories').select('*').order('sort_order').order('name');
+  if (error || !data) return defaultCategories;
+  return data.map(c => ({ id: c.id, name: c.name, sortOrder: c.sort_order }));
+}
+export const categoriesQuery = queryOptions({ queryKey: ['categories'], queryFn: fetchCategories, initialData: defaultCategories, initialDataUpdatedAt: 0 });
 
 export const IMAGE_BUCKET = 'product-images';
 
 const fallback: CatalogProduct[] = fallbackProducts.map((p, i) => ({
   ...p,
+  category: defaultProductCategory(p.id),
+  categoryLabel: defaultCategories.find(c => c.id === defaultProductCategory(p.id))?.name ?? '',
   surfaces: [...p.surfaces],
   features: [...p.features],
   imagePath: null,
