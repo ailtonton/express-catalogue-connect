@@ -9,8 +9,9 @@ import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { ProductArt } from '@/components/product-art';
+import { CategoryManager } from '@/components/category-manager';
 import { supabase } from '@/integrations/supabase/client';
-import { CATEGORIES, IMAGE_BUCKET, catalogQuery, fetchCatalog, slugify, type CatalogProduct } from '@/lib/catalog';
+import { categoriesQuery, IMAGE_BUCKET, catalogQuery, fetchCatalog, slugify, type CatalogProduct } from '@/lib/catalog';
 import { siteMeta } from '@/lib/site-meta';
 
 export const Route = createFileRoute('/_authenticated/admin')({
@@ -32,7 +33,7 @@ type Draft = {
   imagePath: string | null; imageUrl: string | null; file: File | null; youtubeUrl: string;
 };
 
-const empty: Draft = { id: null, name: '', category: CATEGORIES[0].id, tagline: '', hardness: '', material: '', bufferType: '', surfaces: '', description: '', features: '', sortOrder: 0, active: true, imagePath: null, imageUrl: null, file: null, youtubeUrl: '' };
+const empty: Draft = { id: null, name: '', category: '', tagline: '', hardness: '', material: '', bufferType: '', surfaces: '', description: '', features: '', sortOrder: 0, active: true, imagePath: null, imageUrl: null, file: null, youtubeUrl: '' };
 
 function toDraft(p: CatalogProduct): Draft {
   return { id: p.id, name: p.name, category: p.category, tagline: p.tagline, hardness: p.hardness, material: p.material, bufferType: p.bufferType, surfaces: p.surfaces.join('\n'), description: p.description, features: p.features.join('\n'), sortOrder: p.sortOrder, active: p.active, imagePath: p.imagePath, imageUrl: p.imageUrl, file: null, youtubeUrl: p.youtubeUrl };
@@ -43,6 +44,8 @@ function AdminPage() {
   const navigate = useNavigate();
   const qc = useQueryClient();
   const { data: isAdmin, isLoading } = useQuery(roleQuery(user.id));
+  const { data: categories } = useQuery(categoriesQuery);
+  const [view, setView] = useState<'products' | 'categories'>('products');
   const { data: products = [] } = useQuery({ queryKey: ['admin-catalog'], queryFn: fetchCatalog, enabled: !!isAdmin });
   const [draft, setDraft] = useState<Draft | null>(null);
   const [busy, setBusy] = useState(false);
@@ -59,6 +62,7 @@ function AdminPage() {
   async function save(e: FormEvent) {
     e.preventDefault();
     if (!draft) return;
+    if (!categories.some(c => c.id === draft.category)) { setError('Selecione uma categoria cadastrada.'); return; }
     setBusy(true); setError(null);
     const id = draft.id ?? `${slugify(draft.name)}-${Date.now().toString(36)}`;
     let imagePath = draft.imagePath;
@@ -73,7 +77,7 @@ function AdminPage() {
     const lines = (s: string) => s.split('\n').map((l) => l.trim()).filter(Boolean);
     const row = {
       id, name: draft.name.trim(), category: draft.category,
-      category_label: CATEGORIES.find((c) => c.id === draft.category)?.label ?? '',
+      category_label: categories.find((c) => c.id === draft.category)?.name ?? '',
       tagline: draft.tagline, hardness: draft.hardness, material: draft.material, buffer_type: draft.bufferType,
       surfaces: lines(draft.surfaces), description: draft.description, features: lines(draft.features),
       sort_order: draft.sortOrder, active: draft.active, image_url: imagePath, youtube_url: draft.youtubeUrl.trim(), updated_at: new Date().toISOString(),
@@ -101,14 +105,19 @@ function AdminPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div><p className="eyebrow text-primary">PAINEL DE CONTROLE</p><h1 className="mt-4 text-4xl">Produtos do catálogo</h1><p className="mt-2 text-xs text-muted-foreground">{user.email}</p></div>
         <div className="flex gap-2">
-          {isAdmin && <Button variant="brand" onClick={() => { setError(null); setDraft({ ...empty, sortOrder: products.length }); }}><Plus /> Novo produto</Button>}
+          {isAdmin && view === 'products' && <Button variant="brand" onClick={() => { setError(null); setDraft({ ...empty, category: categories[0]?.id ?? '', sortOrder: products.length }); }}><Plus /> Novo produto</Button>}
           <Button variant="line" onClick={signOut}><LogOut /> Sair</Button>
         </div>
       </div>
 
+      {isAdmin && <div className="mt-8 flex gap-2 border-b border-border pb-4" role="tablist" aria-label="Cadastro">
+        <Button role="tab" aria-selected={view === 'products'} variant={view === 'products' ? 'brand' : 'line'} onClick={() => setView('products')}>Produtos</Button>
+        <Button role="tab" aria-selected={view === 'categories'} variant={view === 'categories' ? 'brand' : 'line'} onClick={() => setView('categories')}>Categorias</Button>
+      </div>}
+
       {isLoading ? <p className="mt-10 text-sm text-muted-foreground">Carregando...</p> : !isAdmin ? (
         <p className="mt-10 max-w-md text-sm leading-7 text-muted-foreground">Sua conta não tem permissão de administrador. Peça a um administrador da 5maxx para liberar seu acesso.</p>
-      ) : (
+      ) : view === 'categories' ? <CategoryManager /> : (
         <div className="mt-10 divide-y divide-border rounded-sm border border-border">
           {products.map((p, i) => (
             <div key={p.id} className="flex items-center gap-4 p-4">
@@ -133,8 +142,9 @@ function AdminPage() {
             <form onSubmit={save} className="grid gap-4 sm:grid-cols-2">
               <Field label="Nome" className="sm:col-span-2"><Input required value={draft.name} onChange={(e) => set('name', e.target.value)} /></Field>
               <Field label="Categoria">
-                <select value={draft.category} onChange={(e) => set('category', e.target.value)} className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm">
-                  {CATEGORIES.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
+                <select aria-label="Categoria do produto" required value={draft.category} onChange={(e) => set('category', e.target.value)} className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm">
+                  <option value="" disabled>Selecione uma categoria</option>
+                  {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                 </select>
               </Field>
               <Field label="Ordem de exibição"><Input type="number" value={draft.sortOrder} onChange={(e) => set('sortOrder', Number(e.target.value))} /></Field>
