@@ -8,7 +8,7 @@ This project was built with [Lovable](https://lovable.dev).
 
 **Live app**: https://express-catalogue-connect.lovable.app
 
-## Build with Lovable
+## Build with
 
 Continue developing this project in the [Lovable editor](https://lovable.dev/projects/3b3e67e2-e159-4f39-8be9-c5ffd50365cf).
 
