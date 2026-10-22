@@ -1,6 +1,5 @@
 # 5MAXX
-
-PRECISO CRIAR UM SITE PARA EMPRESA 5maxx do grupo EXFAK - Utilizando CSS e HTML - Um site interativo e dinamico
+Utilizando CSS e HTML - Um site interativo e dinamico
 
 INFORMALÇÔES PARA O SITE em:
 https://service-5maxx-ferramentas-premium-grupo-exfak.ai.studio/
