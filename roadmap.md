@@ -6,3 +6,4 @@
 - [x] Connect catalogue filters and product forms to the managed categories.
 - [x] Verify category creation, editing, product assignment and public filtering.
 - [x] Replace the category sidebar on /produtos with a compact dropdown filter and verify desktop and mobile.
+- [x] Hide the "Edit with Lovable" badge on the published site.
