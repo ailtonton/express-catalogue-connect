@@ -14,6 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
+      catalogs: {
+        Row: {
+          created_at: string
+          id: string
+          image_url: string | null
+          pdf_url: string
+          sort_order: number
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          pdf_url?: string
+          sort_order?: number
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          pdf_url?: string
+          sort_order?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       product_categories: {
         Row: {
           created_at: string

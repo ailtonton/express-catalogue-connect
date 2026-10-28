@@ -29,6 +29,13 @@
       "when": 1792434971703,
       "tag": "0003_managed_product_categories",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1793221292502,
+      "tag": "0004_create_catalogs",
+      "breakpoints": true
     }
   ]
 }
