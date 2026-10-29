@@ -36,6 +36,13 @@
       "when": 1793221292502,
       "tag": "0004_create_catalogs",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1793285151440,
+      "tag": "0005_add_product_usages",
+      "breakpoints": true
     }
   ]
 }
