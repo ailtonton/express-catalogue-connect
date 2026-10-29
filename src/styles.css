@@ -106,6 +106,10 @@
 .site-footer { border-top:1px solid var(--border); padding-block:42px 22px; }
 .footer-link { color:var(--muted-foreground); font-size:12px; transition:color .2s; }
 .footer-link:hover { color:var(--primary); }
+.footer-social { display:flex; flex-wrap:wrap; gap:8px; }
+@media (min-width:768px) { .footer-social { justify-content:flex-end; } }
+.footer-social-icon { display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:4px; border:1px solid var(--border); background:transparent; color:var(--muted-foreground); transition:background .2s, color .2s, border-color .2s, transform .2s; }
+.footer-social-icon:hover { background:var(--primary); border-color:var(--primary); color:var(--ink); transform:translateY(-2px); }
 .mobile-nav { background:var(--background); border-top:1px solid var(--border); padding:20px 24px; position:absolute; top:76px; left:0; right:0; }
 .reveal { animation:reveal .7s ease both; }
 @keyframes reveal { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }

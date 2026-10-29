@@ -4,3 +4,4 @@ export function siteMeta(title: string, description: string, path: string) {
 export const whatsapp = 'https://wa.me/5511998303432';
 export const instagram = 'https://www.instagram.com/5maxxbyexfak';
 export const linkedin = 'https://www.linkedin.com/company/exfak';
+export const youtube = 'https://www.youtube.com/channel/UCEyNAiHDTdOBC2PUYUXU2Fg';
