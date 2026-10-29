@@ -8,3 +8,4 @@
 - [x] Replace the category sidebar on /produtos with a compact dropdown filter and verify desktop and mobile.
 - [x] Hide the "Edit with Lovable" badge on the published site.
 - [x] Add the YouTube icon to the header and repeat the social icons beside the footer contact details.
+- [ ] Show the latest Instagram posts and Reels from @5maxxbyexfak in a home-page section. Blocked: waiting for the Meta access token from the user.
