@@ -11,6 +11,7 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/compone
 import { ProductArt } from '@/components/product-art';
 import { CategoryManager } from '@/components/category-manager';
 import { usages } from '@/data/usages';
+import { GalleryManager } from '@/components/gallery-manager';
 import { PdfCatalogManager } from '@/components/pdf-catalog-manager';
 import { supabase } from '@/integrations/supabase/client';
 import { categoriesQuery, IMAGE_BUCKET, catalogQuery, fetchCatalog, slugify, type CatalogProduct } from '@/lib/catalog';
@@ -47,7 +48,7 @@ function AdminPage() {
   const qc = useQueryClient();
   const { data: isAdmin, isLoading } = useQuery(roleQuery(user.id));
   const { data: categories } = useQuery(categoriesQuery);
-  const [view, setView] = useState<'products' | 'categories' | 'catalogs'>('products');
+  const [view, setView] = useState<'products' | 'categories' | 'catalogs' | 'gallery'>('products');
   const { data: products = [] } = useQuery({ queryKey: ['admin-catalog'], queryFn: fetchCatalog, enabled: !!isAdmin });
   const [draft, setDraft] = useState<Draft | null>(null);
   const [busy, setBusy] = useState(false);
@@ -116,11 +117,12 @@ function AdminPage() {
         <Button role="tab" aria-selected={view === 'products'} variant={view === 'products' ? 'brand' : 'line'} onClick={() => setView('products')}>Produtos</Button>
         <Button role="tab" aria-selected={view === 'categories'} variant={view === 'categories' ? 'brand' : 'line'} onClick={() => setView('categories')}>Categorias</Button>
         <Button role="tab" aria-selected={view === 'catalogs'} variant={view === 'catalogs' ? 'brand' : 'line'} onClick={() => setView('catalogs')}>Catálogos</Button>
+        <Button role="tab" aria-selected={view === 'gallery'} variant={view === 'gallery' ? 'brand' : 'line'} onClick={() => setView('gallery')}>Galeria</Button>
       </div>}
 
       {isLoading ? <p className="mt-10 text-sm text-muted-foreground">Carregando...</p> : !isAdmin ? (
         <p className="mt-10 max-w-md text-sm leading-7 text-muted-foreground">Sua conta não tem permissão de administrador. Peça a um administrador da 5maxx para liberar seu acesso.</p>
-      ) : view === 'categories' ? <CategoryManager /> : view === 'catalogs' ? <PdfCatalogManager /> : (
+      ) : view === 'categories' ? <CategoryManager /> : view === 'catalogs' ? <PdfCatalogManager /> : view === 'gallery' ? <GalleryManager /> : (
         <div className="mt-10 divide-y divide-border rounded-sm border border-border">
           {products.map((p, i) => (
             <div key={p.id} className="flex items-center gap-4 p-4">
