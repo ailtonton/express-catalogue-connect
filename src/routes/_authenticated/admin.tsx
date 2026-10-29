@@ -10,6 +10,7 @@ import { Switch } from '@/components/ui/switch';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { ProductArt } from '@/components/product-art';
 import { CategoryManager } from '@/components/category-manager';
+import { usages } from '@/data/usages';
 import { PdfCatalogManager } from '@/components/pdf-catalog-manager';
 import { supabase } from '@/integrations/supabase/client';
 import { categoriesQuery, IMAGE_BUCKET, catalogQuery, fetchCatalog, slugify, type CatalogProduct } from '@/lib/catalog';
@@ -31,13 +32,13 @@ const roleQuery = (userId: string) => ({
 type Draft = {
   id: string | null; name: string; category: string; tagline: string; hardness: string; material: string;
   bufferType: string; surfaces: string; description: string; features: string; sortOrder: number; active: boolean;
-  imagePath: string | null; imageUrl: string | null; file: File | null; youtubeUrl: string;
+  imagePath: string | null; imageUrl: string | null; file: File | null; youtubeUrl: string; usages: string[];
 };
 
-const empty: Draft = { id: null, name: '', category: '', tagline: '', hardness: '', material: '', bufferType: '', surfaces: '', description: '', features: '', sortOrder: 0, active: true, imagePath: null, imageUrl: null, file: null, youtubeUrl: '' };
+const empty: Draft = { id: null, name: '', category: '', tagline: '', hardness: '', material: '', bufferType: '', surfaces: '', description: '', features: '', sortOrder: 0, active: true, imagePath: null, imageUrl: null, file: null, youtubeUrl: '', usages: [] };
 
 function toDraft(p: CatalogProduct): Draft {
-  return { id: p.id, name: p.name, category: p.category, tagline: p.tagline, hardness: p.hardness, material: p.material, bufferType: p.bufferType, surfaces: p.surfaces.join('\n'), description: p.description, features: p.features.join('\n'), sortOrder: p.sortOrder, active: p.active, imagePath: p.imagePath, imageUrl: p.imageUrl, file: null, youtubeUrl: p.youtubeUrl };
+  return { id: p.id, name: p.name, category: p.category, tagline: p.tagline, hardness: p.hardness, material: p.material, bufferType: p.bufferType, surfaces: p.surfaces.join('\n'), description: p.description, features: p.features.join('\n'), sortOrder: p.sortOrder, active: p.active, imagePath: p.imagePath, imageUrl: p.imageUrl, file: null, youtubeUrl: p.youtubeUrl, usages: p.usages };
 }
 
 function AdminPage() {
@@ -81,7 +82,7 @@ function AdminPage() {
       category_label: categories.find((c) => c.id === draft.category)?.name ?? '',
       tagline: draft.tagline, hardness: draft.hardness, material: draft.material, buffer_type: draft.bufferType,
       surfaces: lines(draft.surfaces), description: draft.description, features: lines(draft.features),
-      sort_order: draft.sortOrder, active: draft.active, image_url: imagePath, youtube_url: draft.youtubeUrl.trim(), updated_at: new Date().toISOString(),
+      sort_order: draft.sortOrder, active: draft.active, image_url: imagePath, youtube_url: draft.youtubeUrl.trim(), usages: draft.usages, updated_at: new Date().toISOString(),
     };
     const { error: dbErr } = draft.id
       ? await supabase.from('products').update(row).eq('id', draft.id)
@@ -157,6 +158,9 @@ function AdminPage() {
               <Field label="Descrição" className="sm:col-span-2"><Textarea rows={3} value={draft.description} onChange={(e) => set('description', e.target.value)} /></Field>
               <Field label="Aplicações"><Textarea rows={4} value={draft.surfaces} onChange={(e) => set('surfaces', e.target.value)} /></Field>
               <Field label="Características"><Textarea rows={4} value={draft.features} onChange={(e) => set('features', e.target.value)} /></Field>
+              <Field label="Tipo de utilização (selo na foto)" className="sm:col-span-2">
+                <div className="flex flex-wrap gap-4">{usages.map(u => <label key={u.id} className="flex items-center gap-2 text-sm"><input type="checkbox" checked={draft.usages.includes(u.id)} onChange={(e) => set('usages', e.target.checked ? [...draft.usages, u.id] : draft.usages.filter(x => x !== u.id))} />{u.name}</label>)}</div>
+              </Field>
               <Field label="Vídeo do YouTube (link)" className="sm:col-span-2"><Input type="url" placeholder="https://www.youtube.com/watch?v=..." value={draft.youtubeUrl} onChange={(e) => set('youtubeUrl', e.target.value)} /></Field>
               <Field label="Foto do produto" className="sm:col-span-2">
                 <div className="flex items-center gap-4">

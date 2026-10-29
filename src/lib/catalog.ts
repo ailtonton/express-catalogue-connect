@@ -18,6 +18,7 @@ export type CatalogProduct = {
   imagePath: string | null;
   imageUrl: string | null;
   youtubeUrl: string;
+  usages: string[];
   sortOrder: number;
   active: boolean;
 };
@@ -40,6 +41,7 @@ const fallback: CatalogProduct[] = fallbackProducts.map((p, i) => ({
   imagePath: null,
   imageUrl: null,
   youtubeUrl: '',
+  usages: [],
   sortOrder: i,
   active: true,
 }));
@@ -68,6 +70,7 @@ export async function fetchCatalog(): Promise<CatalogProduct[]> {
     imagePath: r.image_url,
     imageUrl: r.image_url ? urls.get(r.image_url) ?? null : null,
     youtubeUrl: r.youtube_url,
+    usages: r.usages ?? [],
     sortOrder: r.sort_order,
     active: r.active,
   }));
