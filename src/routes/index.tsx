@@ -1,11 +1,15 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, ShieldCheck, Crosshair, Layers, Headphones, MoveDown } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, MoveDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { siteMeta } from '@/lib/site-meta';
 import hero from '@/assets/wrapping-workshop.jpg';
 import sign from '@/assets/sign-installation.jpg';
 import interior from '@/assets/interior-wrapping.jpg';
+import catEspatulas from '@/assets/cat-espatulas.webp.asset.json';
+import catEstiletes from '@/assets/cat-estiletes.webp.asset.json';
+import catLaminas from '@/assets/cat-laminas.webp.asset.json';
+import catMaquinas from '@/assets/cat-maquinas.webp.asset.json';
 import { useQuery } from '@tanstack/react-query';
 import { catalogQuery } from '@/lib/catalog';
 import { ProductArt } from '@/components/product-art';
