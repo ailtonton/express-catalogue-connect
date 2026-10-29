@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { ArrowUpRight, Menu, X, MessageCircle, Instagram, Linkedin, BookOpen, Search, Youtube } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import logo from '@/assets/logo5maxx.png.asset.json';
-import { whatsapp, instagram, linkedin, youtube } from '@/lib/site-meta';
+import { phone, phoneHref, whatsapp, instagram, linkedin, youtube } from '@/lib/site-meta';
 const links = [{ to: '/', label: 'Início' }, { to: '/sobre', label: 'A 5maxx' }, { to: '/produtos', label: 'Produtos' }, { to: '/catalogos', label: 'Catálogos' }, { to: '/contato', label: 'Contato' }] as const;
 const socials = [
  { href: whatsapp, label: 'WhatsApp da 5maxx', Icon: MessageCircle },
