@@ -78,8 +78,8 @@
 .trust-card img { width:100%; aspect-ratio:1; object-fit:cover; display:block; }
 .trust-card > div { padding:10px 14px; }
 .trust-card strong { font-family:var(--font-display); font-size:19px; font-weight:600; text-transform:uppercase; }
-.header-icon { display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:4px; color:var(--muted-foreground); transition:color .2s, background .2s; }
-.header-icon:hover { color:var(--primary); background:var(--secondary); }
+.header-icon { display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:4px; background:var(--primary); color:var(--ink); transition:transform .2s, box-shadow .2s; }
+.header-icon:hover { transform:translateY(-2px); box-shadow:0 4px 12px oklch(0 0 0 / .25); }
 .section { padding-top:70px; padding-bottom:75px; }
 .section-heading { font-family:var(--font-display); font-size:47px; font-weight:600; line-height:1.05; text-transform:uppercase; }
 .paper-section { background:var(--paper); color:var(--ink); }
