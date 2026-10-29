@@ -73,9 +73,13 @@
 .hero-line.selected { background:var(--primary); }
 .hero-note { font-size:9px; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted-foreground); }
 .trust-band { background:var(--primary); color:var(--ink); }
-.trust-item { padding:23px 0; display:flex; align-items:center; gap:15px; }
-.trust-item strong { font-size:12px; display:block; }
-.trust-item span { font-size:10px; opacity:.65; }
+.trust-card { display:block; background:var(--paper); border-radius:4px; overflow:hidden; color:var(--ink); transition:transform .25s, box-shadow .25s; }
+.trust-card:hover { transform:translateY(-3px); box-shadow:0 8px 22px oklch(0 0 0 / .18); }
+.trust-card img { width:100%; aspect-ratio:1; object-fit:cover; display:block; }
+.trust-card > div { padding:10px 14px; }
+.trust-card strong { font-family:var(--font-display); font-size:19px; font-weight:600; text-transform:uppercase; }
+.header-icon { display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:4px; color:var(--muted-foreground); transition:color .2s, background .2s; }
+.header-icon:hover { color:var(--primary); background:var(--secondary); }
 .section { padding-top:70px; padding-bottom:75px; }
 .section-heading { font-family:var(--font-display); font-size:47px; font-weight:600; line-height:1.05; text-transform:uppercase; }
 .paper-section { background:var(--paper); color:var(--ink); }
