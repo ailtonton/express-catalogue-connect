@@ -1,14 +1,15 @@
 import { Link, useRouterState } from '@tanstack/react-router';
 import { useState } from 'react';
-import { ArrowUpRight, Menu, X, MessageCircle, Instagram, Linkedin, BookOpen, Search } from 'lucide-react';
+import { ArrowUpRight, Menu, X, MessageCircle, Instagram, Linkedin, BookOpen, Search, Youtube } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import logo from '@/assets/logo5maxx.png.asset.json';
-import { whatsapp, instagram, linkedin } from '@/lib/site-meta';
+import { whatsapp, instagram, linkedin, youtube } from '@/lib/site-meta';
 const links = [{ to: '/', label: 'Início' }, { to: '/sobre', label: 'A 5maxx' }, { to: '/produtos', label: 'Produtos' }, { to: '/catalogos', label: 'Catálogos' }, { to: '/onde-encontrar', label: 'Onde encontrar' }, { to: '/contato', label: 'Contato' }] as const;
 const socials = [
  { href: whatsapp, label: 'WhatsApp da 5maxx', Icon: MessageCircle },
  { href: instagram, label: 'Instagram da 5maxx', Icon: Instagram },
  { href: linkedin, label: 'LinkedIn da 5maxx', Icon: Linkedin },
+ { href: youtube, label: 'YouTube da 5maxx', Icon: Youtube },
 ];
 export function SiteHeader() {
  const [open,setOpen]=useState(false); const path=useRouterState({select:s=>s.location.pathname});
