@@ -15,7 +15,6 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CatalogosRouteImport } from './routes/catalogos'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as FaqRouteImport } from './routes/faq'
-import { Route as OndeEncontrarRouteImport } from './routes/onde-encontrar'
 import { Route as ProdutosRouteImport } from './routes/produtos'
 import { Route as RevendedoresRouteImport } from './routes/revendedores'
 import { Route as SobreRouteImport } from './routes/sobre'
@@ -50,11 +49,6 @@ const FaqRoute = FaqRouteImport.update({
   path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
-const OndeEncontrarRoute = OndeEncontrarRouteImport.update({
-  id: '/onde-encontrar',
-  path: '/onde-encontrar',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ProdutosRoute = ProdutosRouteImport.update({
   id: '/produtos',
   path: '/produtos',
@@ -82,7 +76,6 @@ export interface FileRoutesByFullPath {
   '/catalogos': typeof CatalogosRoute
   '/contato': typeof ContatoRoute
   '/faq': typeof FaqRoute
-  '/onde-encontrar': typeof OndeEncontrarRoute
   '/produtos': typeof ProdutosRoute
   '/revendedores': typeof RevendedoresRoute
   '/sobre': typeof SobreRoute
@@ -94,7 +87,6 @@ export interface FileRoutesByTo {
   '/catalogos': typeof CatalogosRoute
   '/contato': typeof ContatoRoute
   '/faq': typeof FaqRoute
-  '/onde-encontrar': typeof OndeEncontrarRoute
   '/produtos': typeof ProdutosRoute
   '/revendedores': typeof RevendedoresRoute
   '/sobre': typeof SobreRoute
@@ -108,7 +100,6 @@ export interface FileRoutesById {
   '/catalogos': typeof CatalogosRoute
   '/contato': typeof ContatoRoute
   '/faq': typeof FaqRoute
-  '/onde-encontrar': typeof OndeEncontrarRoute
   '/produtos': typeof ProdutosRoute
   '/revendedores': typeof RevendedoresRoute
   '/sobre': typeof SobreRoute
@@ -122,7 +113,6 @@ export interface FileRouteTypes {
     | '/catalogos'
     | '/contato'
     | '/faq'
-    | '/onde-encontrar'
     | '/produtos'
     | '/revendedores'
     | '/sobre'
@@ -134,7 +124,6 @@ export interface FileRouteTypes {
     | '/catalogos'
     | '/contato'
     | '/faq'
-    | '/onde-encontrar'
     | '/produtos'
     | '/revendedores'
     | '/sobre'
@@ -147,7 +136,6 @@ export interface FileRouteTypes {
     | '/catalogos'
     | '/contato'
     | '/faq'
-    | '/onde-encontrar'
     | '/produtos'
     | '/revendedores'
     | '/sobre'
@@ -161,7 +149,6 @@ export interface RootRouteChildren {
   CatalogosRoute: typeof CatalogosRoute
   ContatoRoute: typeof ContatoRoute
   FaqRoute: typeof FaqRoute
-  OndeEncontrarRoute: typeof OndeEncontrarRoute
   ProdutosRoute: typeof ProdutosRoute
   RevendedoresRoute: typeof RevendedoresRoute
   SobreRoute: typeof SobreRoute
@@ -209,13 +196,6 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/onde-encontrar': {
-      id: '/onde-encontrar'
-      path: '/onde-encontrar'
-      fullPath: '/onde-encontrar'
-      preLoaderRoute: typeof OndeEncontrarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/produtos': {
@@ -267,7 +247,6 @@ const rootRouteChildren: RootRouteChildren = {
   CatalogosRoute: CatalogosRoute,
   ContatoRoute: ContatoRoute,
   FaqRoute: FaqRoute,
-  OndeEncontrarRoute: OndeEncontrarRoute,
   ProdutosRoute: ProdutosRoute,
   RevendedoresRoute: RevendedoresRoute,
   SobreRoute: SobreRoute,
