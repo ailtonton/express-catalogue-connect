@@ -86,6 +86,7 @@ export type Database = {
           surfaces: string[]
           tagline: string
           updated_at: string
+          usages: string[]
           youtube_url: string
         }
         Insert: {
@@ -105,6 +106,7 @@ export type Database = {
           surfaces?: string[]
           tagline?: string
           updated_at?: string
+          usages?: string[]
           youtube_url?: string
         }
         Update: {
@@ -124,6 +126,7 @@ export type Database = {
           surfaces?: string[]
           tagline?: string
           updated_at?: string
+          usages?: string[]
           youtube_url?: string
         }
         Relationships: [
