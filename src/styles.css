@@ -150,9 +150,13 @@
 .home-search input{flex:1;min-width:0;background:transparent;border:0;outline:none;color:var(--foreground);font-size:13px}
 .home-search button{height:32px;padding:0 12px;border-radius:3px;background:var(--primary);color:var(--ink);font-size:11px;font-weight:700}
 .home-search.compact{margin-top:0;height:38px;width:220px;background:var(--card)}
-.most-searched .site-width{max-width:940px}
-.most-searched .section-heading{font-size:34px}
-.most-searched .product-image{height:150px;padding:18px}
-.most-searched .product-card h3{font-size:20px}
-.most-searched .product-card .p-6{padding:16px}
-.most-searched{padding-top:50px;padding-bottom:52px}
+.most-searched{padding-top:40px;padding-bottom:42px}
+.most-searched .grid{gap:38px}
+.most-searched .section-heading{font-size:38px}
+.most-searched .product-image{height:132px;padding:12px}
+.most-searched .product-card{display:flex;flex-direction:column}
+.most-searched .product-card .p-6{padding:16px;display:flex;flex-direction:column;flex:1}
+.most-searched .product-card .mt-4{margin-top:auto;padding-top:16px}
+.most-searched .product-card h3{font-size:23px}
+.most-searched .product-card .tagline{display:none}
+@media(max-width:639px){.most-searched .grid{gap:18px}}
