@@ -44,6 +44,48 @@ export type Database = {
         }
         Relationships: []
       }
+      commercial_leads: {
+        Row: {
+          city: string
+          cnpj: string
+          company: string
+          created_at: string
+          email: string
+          id: string
+          kind: string
+          legal_name: string
+          message: string
+          name: string
+          phone: string
+        }
+        Insert: {
+          city?: string
+          cnpj?: string
+          company?: string
+          created_at?: string
+          email?: string
+          id?: string
+          kind?: string
+          legal_name?: string
+          message?: string
+          name: string
+          phone?: string
+        }
+        Update: {
+          city?: string
+          cnpj?: string
+          company?: string
+          created_at?: string
+          email?: string
+          id?: string
+          kind?: string
+          legal_name?: string
+          message?: string
+          name?: string
+          phone?: string
+        }
+        Relationships: []
+      }
       gallery_images: {
         Row: {
           caption: string

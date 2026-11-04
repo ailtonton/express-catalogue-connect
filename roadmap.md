@@ -11,3 +11,5 @@
 - [x] Show the latest Instagram posts and Reels from @5maxxbyexfak in a home-page section. Blocked: waiting for the Meta access token from the user.
 - [x] Feature WhatsApp, Instagram and YouTube as prominent cards on the contact page.
 - [x] Remove the "Onde encontrar" page and its navigation links.
+- [x] Add CNPJ, razão social, e-mail and telefone to the reseller form, store every enquiry in `commercial_leads` and hand the visitor to WhatsApp with the full message pre-filled.
+- [x] List received enquiries in the restricted area under the "Mensagens" tab.
