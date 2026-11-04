@@ -152,3 +152,31 @@
 .home-search.compact{margin-top:0;height:38px;width:220px;background:var(--card)}
 
 .trust-band>div{padding-block:22px}
+
+/* Ramais por setor (rodapé) */
+.footer-ramais{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:10px;color:var(--muted-foreground)}
+@media(min-width:768px){.footer-ramais{justify-content:flex-end}}
+.footer-ramais>span:first-child{text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.footer-ramal{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.footer-ramal strong{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:3px;background:var(--primary);color:var(--ink);font-size:9px;font-weight:800}
+/* Ramais por setor (página de contato) */
+.ramais{display:flex;flex-direction:column;align-items:flex-start;gap:11px}
+.ramais-phone{display:inline-flex;align-items:center;gap:9px;font-size:16px;font-weight:700;color:var(--foreground)}
+.ramais-phone svg{color:var(--primary)}
+.ramais-list{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0;padding:0}
+.ramal{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:4px;padding:6px 11px}
+.ramal-num{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:3px;background:var(--primary);color:var(--ink);font-size:10px;font-weight:800}
+.ramal-setor{font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--foreground)}
+/* Mapa do endereço */
+.map-panel{display:grid;gap:26px;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);border:1px solid var(--border);border-radius:6px;background:var(--card);padding:26px}
+.map-info{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.map-info .section-heading{font-size:40px}
+.map-address{display:flex;align-items:flex-start;gap:10px;margin-top:18px;font-style:normal;font-size:13px;line-height:1.8;color:var(--muted-foreground)}
+.map-frame{min-height:350px;border:1px solid var(--border);border-radius:4px;overflow:hidden}
+.map-frame iframe{display:block;width:100%;height:100%;min-height:350px;border:0}
+@media(max-width:1023px){.map-panel{grid-template-columns:1fr;padding:20px}.map-info{align-items:stretch}.map-frame,.map-frame iframe{min-height:300px}}
+/* Destaque do item Catálogos no menu */
+.nav-highlight{color:var(--primary);font-weight:800}
+.nav-link.nav-highlight,.nav-link.nav-highlight:hover,.nav-link.nav-highlight.active{color:var(--primary)}
+
+.ramais-label{font-size:9px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted-foreground)}
