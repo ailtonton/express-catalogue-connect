@@ -9,7 +9,7 @@ export function LocationMap() {
    <div className="map-panel">
     <div className="map-info">
      <p className="eyebrow text-primary">ONDE ESTAMOS</p>
-     <h2 className="section-heading mt-4">BARUERI<br /><span className="text-primary">SÃO PAULO.</span></h2>
+      <h2 className="section-heading mt-4">FÁBRICA<br /><span className="text-primary">5Maxx</span></h2>
      <address className="map-address">
       <MapPin size={17} className="shrink-0 text-primary" />
       <span>{addressLine1}<br />{addressLine2}</span>
