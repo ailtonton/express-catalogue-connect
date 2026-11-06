@@ -57,6 +57,13 @@
       "when": 1793796036441,
       "tag": "0007_create_commercial_leads",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1793926838186,
+      "tag": "0008_create_hero_slides",
+      "breakpoints": true
     }
   ]
 }

@@ -113,6 +113,48 @@ export type Database = {
         }
         Relationships: []
       }
+      hero_slides: {
+        Row: {
+          active: boolean
+          copy: string
+          created_at: string
+          eyebrow: string
+          id: string
+          image_url: string
+          label: string
+          sort_order: number
+          title: string
+          title_highlight: string
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          copy?: string
+          created_at?: string
+          eyebrow?: string
+          id?: string
+          image_url: string
+          label?: string
+          sort_order?: number
+          title?: string
+          title_highlight?: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          copy?: string
+          created_at?: string
+          eyebrow?: string
+          id?: string
+          image_url?: string
+          label?: string
+          sort_order?: number
+          title?: string
+          title_highlight?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       product_categories: {
         Row: {
           created_at: string
