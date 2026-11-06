@@ -13,5 +13,5 @@
 - [x] Remove the "Onde encontrar" page and its navigation links.
 - [x] Add CNPJ, razão social, e-mail and telefone to the reseller form, store every enquiry in `commercial_leads` and hand the visitor to WhatsApp with the full message pre-filled.
 - [x] List received enquiries in the restricted area under the "Mensagens" tab.
-- [ ] Connect the user's Google AI Studio key securely for the product chatbot.
-- [ ] Add the 5maxx product chatbot and verify real Gemini replies on desktop and mobile.
+- [x] Connect the user's Google AI Studio key securely for the product chatbot.
+- [x] Add the 5maxx product chatbot and verify real Gemini replies on desktop and mobile.
