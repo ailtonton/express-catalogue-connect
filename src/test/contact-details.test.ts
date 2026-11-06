@@ -4,9 +4,9 @@ import { addressFull, phone, phoneHref, ramais } from '@/lib/site-meta';
 describe('5maxx contact details', () => {
   it('lists the sector ramals exactly as supplied by the company', () => {
     expect(ramais).toEqual([
+      { ramal: '4', setor: 'Vendas' },
       { ramal: '5', setor: 'Financeiro' },
       { ramal: '6', setor: 'Compras' },
-      { ramal: '4', setor: 'Vendas' },
     ]);
   });
   it('keeps the landline as the number the ramals are called through', () => {

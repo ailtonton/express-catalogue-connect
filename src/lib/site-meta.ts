@@ -9,9 +9,9 @@ export const linkedin = 'https://www.linkedin.com/company/exfak';
 export const youtube = 'https://www.youtube.com/channel/UCEyNAiHDTdOBC2PUYUXU2Fg';
 export type Ramal = { ramal: string; setor: string };
 export const ramais: Ramal[] = [
+ { ramal: '4', setor: 'Vendas' },
  { ramal: '5', setor: 'Financeiro' },
  { ramal: '6', setor: 'Compras' },
- { ramal: '4', setor: 'Vendas' },
 ];
 export const addressLine1 = 'R. Saracura, 203 - Jardim California';
 export const addressLine2 = 'Barueri - SP, 06409-140';
