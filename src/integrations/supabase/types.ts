@@ -118,6 +118,8 @@ export type Database = {
           active: boolean
           copy: string
           created_at: string
+          cta_href: string
+          cta_label: string
           eyebrow: string
           id: string
           image_url: string
@@ -131,6 +133,8 @@ export type Database = {
           active?: boolean
           copy?: string
           created_at?: string
+          cta_href?: string
+          cta_label?: string
           eyebrow?: string
           id?: string
           image_url: string
@@ -144,6 +148,8 @@ export type Database = {
           active?: boolean
           copy?: string
           created_at?: string
+          cta_href?: string
+          cta_label?: string
           eyebrow?: string
           id?: string
           image_url?: string

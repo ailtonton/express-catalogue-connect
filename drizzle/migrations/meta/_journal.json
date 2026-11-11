@@ -64,6 +64,13 @@
       "when": 1793926838186,
       "tag": "0008_create_hero_slides",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1794358227922,
+      "tag": "0009_add_hero_slide_cta_fields",
+      "breakpoints": true
     }
   ]
 }
