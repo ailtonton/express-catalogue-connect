@@ -190,7 +190,7 @@ function Index() {
                   <UsageBadges ids={p.usages} />
                 </div>
                 <div className="p-6">
-                  <p className="text-[9px] font-semibold uppercase text-primary">
+                  <p className="text-2xs font-semibold uppercase text-primary">
                     {p.categoryLabel}
                   </p>
                   <h3 className="mt-3">{p.name}</h3>
@@ -207,7 +207,7 @@ function Index() {
       <section className="bg-primary py-12 text-primary-foreground">
         <div className="site-width flex flex-wrap items-center justify-between gap-6">
           <div>
-            <p className="text-[10px] font-bold uppercase">CRESÇA COM A 5MAXX</p>
+            <p className="text-mini font-bold uppercase">CRESÇA COM A 5MAXX</p>
             <h2 className="section-heading mt-3">EXCELÊNCIA QUE GERA PARCERIAS.</h2>
           </div>
           <Button

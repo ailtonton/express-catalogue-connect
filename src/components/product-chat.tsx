@@ -54,7 +54,7 @@ export default function ProductChat() {
             <img src="/favicon.png" alt="" className="h-10 w-10 rounded-sm" />
             <div className="min-w-0 flex-1">
               <h2 className="font-display text-xl font-bold uppercase">Assistente 5maxx</h2>
-              <p className="text-[10px] text-muted-foreground">Atendimento com IA</p>
+              <p className="text-mini text-muted-foreground">Atendimento com IA</p>
             </div>
             <Button
               size="icon-sm"
@@ -154,7 +154,7 @@ export default function ProductChat() {
                   href={whatsapp}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-[10px] text-muted-foreground hover:text-primary"
+                  className="text-mini text-muted-foreground hover:text-primary"
                 >
                   Comercial <ArrowUpRight className="inline h-3 w-3" />
                 </a>

@@ -133,7 +133,7 @@ function AdminPage() {
               <div className="product-image h-16 w-20 shrink-0 p-1">{p.imageUrl ? <img src={p.imageUrl} alt="" /> : <ProductArt kind={i % 6} />}</div>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-bold">{p.name}</p>
-                <p className="text-[11px] text-muted-foreground">{p.categoryLabel}{!p.active && ' · Oculto no site'}</p>
+                <p className="text-tiny text-muted-foreground">{p.categoryLabel}{!p.active && ' · Oculto no site'}</p>
               </div>
               <Button variant="ghost" size="icon" aria-label={`Editar ${p.name}`} onClick={() => { setError(null); setDraft(toDraft(p)); }}><Pencil /></Button>
               <Button variant="ghost" size="icon" aria-label={`Excluir ${p.name}`} onClick={() => remove(p)}><Trash2 /></Button>

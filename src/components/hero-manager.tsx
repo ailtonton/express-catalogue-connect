@@ -165,7 +165,7 @@ export function HeroManager() {
               <p className="truncate text-sm font-bold">
                 {s.label || s.title.split("\n")[0] || "Slide"}
               </p>
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-tiny text-muted-foreground">
                 Ordem {s.sortOrder}
                 {!s.active && " · Oculto no site"}
                 {s.ctaHref && ` · Botão: ${s.ctaLabel || "Saiba mais"} → ${s.ctaHref}`}
@@ -288,7 +288,7 @@ export function HeroManager() {
                     onChange={(e) => setDraft({ ...draft, ctaHref: e.target.value })}
                   />
                 </div>
-                <p className="mt-1 text-[11px] text-muted-foreground">
+                <p className="mt-1 text-tiny text-muted-foreground">
                   Deixe vazio para mostrar os botões padrão da página inicial.
                 </p>
               </div>

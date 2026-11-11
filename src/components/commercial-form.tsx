@@ -209,7 +209,7 @@ export function CommercialForm({ reseller = false }: { reseller?: boolean }) {
           <Button variant="brand" type="submit" disabled={busy} className="h-12 w-full justify-between">
             {busy ? 'Enviando...' : reseller ? 'Enviar proposta no WhatsApp' : 'Continuar no WhatsApp'} <ArrowUpRight />
           </Button>
-          <p className="text-[11px] leading-6 text-muted-foreground">
+          <p className="text-tiny leading-6 text-muted-foreground">
             Ao enviar, sua proposta fica registrada e o WhatsApp abre com a mensagem já escrita — basta tocar em
             enviar.
           </p>
@@ -237,7 +237,7 @@ function Field({
       </label>
       {children}
       {error && (
-        <p role="alert" className="mt-2 text-[11px] text-destructive">
+        <p role="alert" className="mt-2 text-tiny text-destructive">
           {error}
         </p>
       )}

@@ -54,7 +54,7 @@ function AuthPage() {
         <button type="button" onClick={() => { setMode(mode === 'login' ? 'signup' : 'login'); setMsg(null); }} className="mt-5 text-xs text-muted-foreground underline">
           {mode === 'login' ? 'Primeiro acesso? Criar conta' : 'Já tenho conta'}
         </button>
-        <p className="mt-6 text-[10px] leading-5 text-muted-foreground">Apenas administradores autorizados podem editar o catálogo. A primeira conta criada torna-se administradora.</p>
+        <p className="mt-6 text-mini leading-5 text-muted-foreground">Apenas administradores autorizados podem editar o catálogo. A primeira conta criada torna-se administradora.</p>
       </div>
     </main>
   );

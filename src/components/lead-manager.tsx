@@ -99,13 +99,13 @@ export function LeadManager() {
               <div className="flex flex-wrap items-center gap-3">
                 <p className="text-sm font-bold">{l.name}</p>
                 <span
-                  className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase ${
+                  className={`rounded-full px-3 py-1 text-mini font-bold uppercase ${
                     l.kind === 'revendedor' ? 'bg-primary text-primary-foreground' : 'border border-border'
                   }`}
                 >
                   {l.kind === 'revendedor' ? 'Revendedor' : 'Contato'}
                 </span>
-                <span className="text-[11px] text-muted-foreground">
+                <span className="text-tiny text-muted-foreground">
                   {new Date(l.createdAt).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}
                 </span>
               </div>
