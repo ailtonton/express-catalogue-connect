@@ -15,3 +15,4 @@
 - [x] List received enquiries in the restricted area under the "Mensagens" tab.
 - [x] Connect the user's Google AI Studio key securely for the product chatbot.
 - [x] Add the 5maxx product chatbot and verify real Gemini replies on desktop and mobile.
+- [x] Let each hero slide carry its own button and destination, and publish the catalogues slide linking to /catalogos.
