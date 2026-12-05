@@ -24,6 +24,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -58,6 +59,7 @@ export type Database = {
           name: string
           phone: string
         }
+        ComputedFields: never
         Insert: {
           city?: string
           cnpj?: string
@@ -95,6 +97,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           caption?: string
           created_at?: string
@@ -129,6 +132,7 @@ export type Database = {
           title_highlight: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           copy?: string
@@ -169,6 +173,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id: string
@@ -206,6 +211,7 @@ export type Database = {
           usages: string[]
           youtube_url: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           buffer_type?: string
@@ -262,6 +268,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
