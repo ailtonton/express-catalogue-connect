@@ -1,6 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { IMAGE_BUCKET } from "@/lib/catalog";
+import { signImageUrls } from "@/lib/storage.functions";
 import heroA from "@/assets/hero-ppf.png.asset.json";
 import heroB from "@/assets/hero-comunicacao.jpg.asset.json";
 import heroC from "@/assets/hero-vinil-amadeirado.png.asset.json";
@@ -74,19 +74,11 @@ export async function fetchHeroSlides(): Promise<HeroSlide[]> {
     .order("created_at");
   if (error || !data || data.length === 0) return fallbackSlides;
   const bucketPaths = data.map((r) => r.image_url).filter((p) => !p.startsWith("/"));
-  const urls = new Map<string, string>();
-  if (bucketPaths.length) {
-    const { data: signed } = await supabase.storage
-      .from(IMAGE_BUCKET)
-      .createSignedUrls(bucketPaths, 60 * 60 * 24);
-    signed?.forEach((s) => {
-      if (s.path && s.signedUrl) urls.set(s.path, s.signedUrl);
-    });
-  }
+  const urls = bucketPaths.length ? await signImageUrls({ data: { paths: bucketPaths } }) : {};
   return data.map((r) => ({
     id: r.id,
     imagePath: r.image_url,
-    imageUrl: r.image_url.startsWith("/") ? r.image_url : (urls.get(r.image_url) ?? null),
+    imageUrl: r.image_url.startsWith("/") ? r.image_url : (urls[r.image_url] ?? null),
     eyebrow: r.eyebrow,
     title: r.title,
     titleHighlight: r.title_highlight,
