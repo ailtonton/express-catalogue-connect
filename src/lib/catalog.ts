@@ -1,6 +1,6 @@
 import { queryOptions } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { signImageUrls } from '@/lib/storage.functions';
+import { trySignImageUrls } from '@/lib/signed-images';
 import { products as fallbackProducts } from '@/data/products';
 import { defaultCategories, defaultProductCategory, type CatalogCategory } from '@/data/categories';
 
@@ -51,7 +51,7 @@ export async function fetchCatalog(): Promise<CatalogProduct[]> {
   const { data, error } = await supabase.from('products').select('*').order('sort_order').order('created_at');
   if (error || !data) return fallback;
   const paths = data.map((r) => r.image_url).filter((p): p is string => !!p);
-  const urls = paths.length ? await signImageUrls({ data: { paths } }) : {};
+  const urls = await trySignImageUrls(paths);
   return data.map((r) => ({
     id: r.id,
     name: r.name,

@@ -1,6 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { signImageUrls } from "@/lib/storage.functions";
+import { trySignImageUrls } from "@/lib/signed-images";
 import heroA from "@/assets/hero-ppf.png.asset.json";
 import heroB from "@/assets/hero-comunicacao.jpg.asset.json";
 import heroC from "@/assets/hero-vinil-amadeirado.png.asset.json";
@@ -74,7 +74,7 @@ export async function fetchHeroSlides(): Promise<HeroSlide[]> {
     .order("created_at");
   if (error || !data || data.length === 0) return fallbackSlides;
   const bucketPaths = data.map((r) => r.image_url).filter((p) => !p.startsWith("/"));
-  const urls = bucketPaths.length ? await signImageUrls({ data: { paths: bucketPaths } }) : {};
+  const urls = await trySignImageUrls(bucketPaths);
   return data.map((r) => ({
     id: r.id,
     imagePath: r.image_url,
