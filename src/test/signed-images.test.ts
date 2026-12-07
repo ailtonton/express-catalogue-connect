@@ -1,31 +1,43 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { signImageUrls } from "@/lib/storage.functions";
 import { trySignImageUrls } from "@/lib/signed-images";
 
-vi.mock("@/lib/storage.functions", () => ({ signImageUrls: vi.fn() }));
+const { createSignedUrls } = vi.hoisted(() => ({ createSignedUrls: vi.fn() }));
 
-const mockedSignImageUrls = vi.mocked(signImageUrls);
+vi.mock("@/integrations/supabase/client", () => ({
+  supabase: { storage: { from: () => ({ createSignedUrls }) } },
+}));
 
 describe("temporary image links", () => {
   beforeEach(() => {
     vi.resetAllMocks();
   });
 
-  it("returns signed links when the server is configured", async () => {
-    mockedSignImageUrls.mockResolvedValue({ "products/spatula.png": "https://images.example/signed" });
+  it("signs public bucket images with the visitor publishable client", async () => {
+    createSignedUrls.mockResolvedValue({
+      data: [{ path: "products/spatula.png", signedUrl: "https://images.example/signed" }],
+      error: null,
+    });
     await expect(trySignImageUrls(["products/spatula.png"])).resolves.toEqual({
       "products/spatula.png": "https://images.example/signed",
     });
+    expect(createSignedUrls).toHaveBeenCalledWith(["products/spatula.png"], 86400);
   });
 
   it("keeps catalogue data available when image signing fails", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
-    mockedSignImageUrls.mockRejectedValue(new Error("server secret missing"));
+    createSignedUrls.mockResolvedValue({ data: null, error: new Error("not allowed") });
     await expect(trySignImageUrls(["products/spatula.png"])).resolves.toEqual({});
   });
 
-  it("does not call the server when there are no images", async () => {
+  it("keeps bundled images local without calling storage", async () => {
+    await expect(trySignImageUrls(["/images/hero-ppf.png"])).resolves.toEqual({
+      "/images/hero-ppf.png": "/images/hero-ppf.png",
+    });
+    expect(createSignedUrls).not.toHaveBeenCalled();
+  });
+
+  it("does not call storage when there are no images", async () => {
     await expect(trySignImageUrls([])).resolves.toEqual({});
-    expect(mockedSignImageUrls).not.toHaveBeenCalled();
+    expect(createSignedUrls).not.toHaveBeenCalled();
   });
 });

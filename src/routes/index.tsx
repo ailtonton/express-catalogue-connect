@@ -5,10 +5,7 @@ import { Button } from "@/components/ui/button";
 import { HeroCta } from "@/components/hero-cta";
 import { siteMeta } from "@/lib/site-meta";
 import { HomeSearch } from "@/components/home-search";
-import catEspatulas from "@/assets/cat-espatulas.webp.asset.json";
-import catEstiletes from "@/assets/cat-estiletes.webp.asset.json";
-import catLaminas from "@/assets/cat-laminas.webp.asset.json";
-import catMaquinas from "@/assets/cat-maquinas.webp.asset.json";
+import { staticImages } from "@/lib/static-images";
 import { useQuery } from "@tanstack/react-query";
 import { catalogQuery } from "@/lib/catalog";
 import { heroSlidesQuery, fallbackSlides } from "@/lib/hero";
@@ -24,7 +21,7 @@ export const Route = createFileRoute("/")({
     ),
 });
 function Index() {
-  const { data: products } = useQuery(catalogQuery);
+  const { data: products = [], error: catalogError } = useQuery(catalogQuery);
   const { data: allSlides } = useQuery(heroSlidesQuery);
   const slides = (allSlides ?? fallbackSlides).filter((s) => s.active);
   const [slide, setSlide] = useState(0);
@@ -107,10 +104,10 @@ function Index() {
       <section className="trust-band">
         <div className="site-width grid grid-cols-2 gap-5 md:grid-cols-4">
           {[
-            { image: catEspatulas.url, title: "Espátulas", categoria: "espatulas" },
-            { image: catEstiletes.url, title: "Estiletes", categoria: "estiletes" },
-            { image: catLaminas.url, title: "Lâminas", categoria: "laminas" },
-            { image: catMaquinas.url, title: "Máquinas", categoria: "maquinas-equip" },
+            { image: staticImages.categoryEspatulas, title: "Espátulas", categoria: "espatulas" },
+            { image: staticImages.categoryEstiletes, title: "Estiletes", categoria: "estiletes" },
+            { image: staticImages.categoryLaminas, title: "Lâminas", categoria: "laminas" },
+            { image: staticImages.categoryMaquinas, title: "Máquinas", categoria: "maquinas-equip" },
           ].map((c) => (
             <Link
               key={c.categoria}
@@ -178,6 +175,11 @@ function Index() {
               </Link>
             </Button>
           </div>
+          {catalogError && (
+            <p role="alert" className="mt-8 text-sm text-muted-foreground">
+              Não foi possível atualizar os produtos agora. Tente novamente em instantes.
+            </p>
+          )}
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {products.slice(0, 3).map((p, i) => (
               <Link key={p.id} to="/produtos" search={{ produto: p.id }} className="product-card">

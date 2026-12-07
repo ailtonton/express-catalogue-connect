@@ -16,3 +16,4 @@
 - [x] Connect the user's Google AI Studio key securely for the product chatbot.
 - [x] Add the 5maxx product chatbot and verify real Gemini replies on desktop and mobile.
 - [x] Let each hero slide carry its own button and destination, and publish the catalogues slide linking to /catalogos.
+- [x] Make the GoDaddy Node.js build use the current Cloud catalogue and display bundled and database images without a server service key.

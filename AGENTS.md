@@ -11,7 +11,7 @@
 
 ## Application rules
 - Use TanStack leaf routes for institutional sections and a shared header/footer in the root route, so navigation and metadata stay consistent.
-- Catalogue products live in the Cloud `products` table, read in the browser via `src/lib/catalog.ts` with the static `src/data/products.ts` as SSR/offline fallback, so pages render even if the database is unreachable.
+- Catalogue products live in the Cloud `products` table, read in the browser via `src/lib/catalog.ts`; never silently substitute the static `src/data/products.ts` when the database read fails, because that shows visitors an outdated catalogue.
 - Product categories live in `product_categories` with admin-only writes; products reference stable category IDs and database triggers synchronize labels on assignment and rename, so category edits cannot orphan products or leave stale names. Browser queries use shared category fallback data, and catalogue category selection is URL state.
 - Product photos sit in the private `product-images` bucket (public buckets are blocked by workspace policy) and are shown via signed URLs; only `admin` role (user_roles + has_role) may write products or photos; the first registered account becomes admin via trigger.
 - Commercial forms store every submission in the Cloud `commercial_leads` table through a server function (service-role insert, no anon policy, zod re-validation server-side) and then hand the visitor to WhatsApp with the message pre-written; never claim a message was sent automatically, because a browser can only pre-fill `wa.me` and the visitor still presses send there.

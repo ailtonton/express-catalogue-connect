@@ -1,9 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { trySignImageUrls } from "@/lib/signed-images";
-import heroA from "@/assets/hero-ppf.png.asset.json";
-import heroB from "@/assets/hero-comunicacao.jpg.asset.json";
-import heroC from "@/assets/hero-vinil-amadeirado.png.asset.json";
+import { staticImages } from "@/lib/static-images";
 
 export type HeroSlide = {
   id: string;
@@ -24,8 +22,8 @@ export type HeroSlide = {
 export const fallbackSlides: HeroSlide[] = [
   {
     id: "fallback-1",
-    imagePath: heroA.url,
-    imageUrl: heroA.url,
+    imagePath: staticImages.heroPpf,
+    imageUrl: staticImages.heroPpf,
     eyebrow: "PERFORMANCE QUE VOCÊ SENTE NA MÃO",
     title: "PRECISÃO QUE\nTRANSFORMA.",
     titleHighlight: "RESULTADOS QUE\nIMPRESSIONAM.",
@@ -38,8 +36,8 @@ export const fallbackSlides: HeroSlide[] = [
   },
   {
     id: "fallback-2",
-    imagePath: heroB.url,
-    imageUrl: heroB.url,
+    imagePath: staticImages.heroComunicacao,
+    imageUrl: staticImages.heroComunicacao,
     eyebrow: "CADA DETALHE FAZ A DIFERENÇA",
     title: "SUA VISÃO.\nNOSSA PRECISÃO.",
     titleHighlight: "UM RESULTADO\nEXCEPCIONAL.",
@@ -52,8 +50,8 @@ export const fallbackSlides: HeroSlide[] = [
   },
   {
     id: "fallback-3",
-    imagePath: heroC.url,
-    imageUrl: heroC.url,
+    imagePath: staticImages.heroVinil,
+    imageUrl: staticImages.heroVinil,
     eyebrow: "NOVAS SUPERFÍCIES. NOVAS POSSIBILIDADES.",
     title: "TRANSFORME\nAMBIENTES.",
     titleHighlight: "ELEVE CADA\nACABAMENTO.",

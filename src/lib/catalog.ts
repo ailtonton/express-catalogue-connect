@@ -1,8 +1,7 @@
 import { queryOptions } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { trySignImageUrls } from '@/lib/signed-images';
-import { products as fallbackProducts } from '@/data/products';
-import { defaultCategories, defaultProductCategory, type CatalogCategory } from '@/data/categories';
+import { defaultCategories, type CatalogCategory } from '@/data/categories';
 
 export type CatalogProduct = {
   id: string;
@@ -33,23 +32,10 @@ export const categoriesQuery = queryOptions({ queryKey: ['categories'], queryFn:
 
 export const IMAGE_BUCKET = 'product-images';
 
-const fallback: CatalogProduct[] = fallbackProducts.map((p, i) => ({
-  ...p,
-  category: defaultProductCategory(p.id),
-  categoryLabel: defaultCategories.find(c => c.id === defaultProductCategory(p.id))?.name ?? '',
-  surfaces: [...p.surfaces],
-  features: [...p.features],
-  imagePath: null,
-  imageUrl: null,
-  youtubeUrl: '',
-  usages: [],
-  sortOrder: i,
-  active: true,
-}));
-
 export async function fetchCatalog(): Promise<CatalogProduct[]> {
   const { data, error } = await supabase.from('products').select('*').order('sort_order').order('created_at');
-  if (error || !data) return fallback;
+  if (error) throw error;
+  if (!data) return [];
   const paths = data.map((r) => r.image_url).filter((p): p is string => !!p);
   const urls = await trySignImageUrls(paths);
   return data.map((r) => ({
@@ -73,7 +59,7 @@ export async function fetchCatalog(): Promise<CatalogProduct[]> {
   }));
 }
 
-export const catalogQuery = queryOptions({ queryKey: ['catalog'], queryFn: fetchCatalog, initialData: fallback, initialDataUpdatedAt: 0 });
+export const catalogQuery = queryOptions({ queryKey: ['catalog'], queryFn: fetchCatalog });
 
 export function youtubeEmbedUrl(url: string): string | null {
   const m = url.match(/(?:youtube\.com\/(?:watch\?[^#]*v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/);
