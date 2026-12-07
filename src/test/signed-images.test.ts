@@ -1,43 +1,28 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
-import { trySignImageUrls } from "@/lib/signed-images";
+import { describe, expect, it } from "vitest";
+import { publicImageUrl, trySignImageUrls } from "@/lib/signed-images";
 
-const { createSignedUrls } = vi.hoisted(() => ({ createSignedUrls: vi.fn() }));
-
-vi.mock("@/integrations/supabase/client", () => ({
-  supabase: { storage: { from: () => ({ createSignedUrls }) } },
-}));
-
-describe("temporary image links", () => {
-  beforeEach(() => {
-    vi.resetAllMocks();
+describe("public image delivery", () => {
+  it("uses the local server on the Lovable preview", () => {
+    expect(publicImageUrl("products/spatula.png", "localhost")).toBe(
+      "/api/public/image?path=products%2Fspatula.png",
+    );
   });
 
-  it("signs public bucket images with the visitor publishable client", async () => {
-    createSignedUrls.mockResolvedValue({
-      data: [{ path: "products/spatula.png", signedUrl: "https://images.example/signed" }],
-      error: null,
-    });
-    await expect(trySignImageUrls(["products/spatula.png"])).resolves.toEqual({
-      "products/spatula.png": "https://images.example/signed",
-    });
-    expect(createSignedUrls).toHaveBeenCalledWith(["products/spatula.png"], 86400);
+  it("uses the published Cloud image service on external hosting", () => {
+    expect(publicImageUrl("products/spatula.png", "5maxx.pulodigital.com.br")).toBe(
+      "https://express-catalogue-connect.lovable.app/api/public/image?path=products%2Fspatula.png",
+    );
   });
 
-  it("keeps catalogue data available when image signing fails", async () => {
-    vi.spyOn(console, "error").mockImplementation(() => {});
-    createSignedUrls.mockResolvedValue({ data: null, error: new Error("not allowed") });
-    await expect(trySignImageUrls(["products/spatula.png"])).resolves.toEqual({});
-  });
-
-  it("keeps bundled images local without calling storage", async () => {
-    await expect(trySignImageUrls(["/images/hero-ppf.png"])).resolves.toEqual({
+  it("maps bucket images and keeps bundled images local", async () => {
+    await expect(trySignImageUrls(["products/spatula.png", "/images/hero-ppf.png"])).resolves.toEqual({
+      "products/spatula.png": "/api/public/image?path=products%2Fspatula.png",
       "/images/hero-ppf.png": "/images/hero-ppf.png",
     });
-    expect(createSignedUrls).not.toHaveBeenCalled();
   });
 
-  it("does not call storage when there are no images", async () => {
+  it("rejects path traversal and accepts an empty list", async () => {
+    await expect(trySignImageUrls(["../private.png"])).resolves.toEqual({});
     await expect(trySignImageUrls([])).resolves.toEqual({});
-    expect(createSignedUrls).not.toHaveBeenCalled();
   });
 });

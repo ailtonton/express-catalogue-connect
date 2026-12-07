@@ -17,3 +17,4 @@
 - [x] Add the 5maxx product chatbot and verify real Gemini replies on desktop and mobile.
 - [x] Let each hero slide carry its own button and destination, and publish the catalogues slide linking to /catalogos.
 - [x] Make the GoDaddy Node.js build use the current Cloud catalogue and display bundled and database images without a server service key.
+- [x] Remove anonymous direct storage reads and serve only allowlisted published images through the server.
